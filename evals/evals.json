@@ -1,0 +1,41 @@
+{
+  "skill_name": "scientific-workflow-lab",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "请用 scientific-workflow-lab 帮我围绕早期胚胎丢失做论文检索和申请书立项依据。",
+      "expected_output": "Should surface the start manual, route to grant-proposal-deep-research plus paper-search-mcp, state evidence boundaries, and plan a final important-conclusion HTML entry page plus standalone conclusion pages when the run reaches completion.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "我不记得这个科研工作流里有哪些 skill，你自动判断我这批 PDF 应该怎么处理。",
+      "expected_output": "Should surface the start manual and route PDF parsing to MinerU before paper-qa if question answering is needed.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "帮我把这段中文申请书去掉模板腔，不要改结论。",
+      "expected_output": "Should route to academic-writing-assistant and Vale, not full grant-proposal-deep-research unless broader evidence work is requested.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "请把这个科研工作流完整走完，最后把重要结论整理成我能直接浏览的文件。",
+      "expected_output": "Should route the full research workflow, preserve Markdown and evidence artifacts as authoritative sources, generate IMPORTANT_CONCLUSIONS_START_HERE.html plus 3-8 readable standalone conclusion HTML pages, verify local links and UTF-8 text, and provide the clickable HTML entry path.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "广泛检索时让 Codex 和本机 Grok 同步各做一遍；如果 Grok 不可用就自动退回 Codex，别卡住。",
+      "expected_output": "Should route to grant-proposal-deep-research, announce the optional Grok literature route, preflight all local Grok prerequisites, use the same frozen brief for independent Codex and Grok searches when available, merge and rescreen the union into MERGED_CORE_PAPERS.md, and record a non-blocking codex_only fallback when prerequisites are missing.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "核心论文筛完以后，把最相关的几篇全文自动找来精读，缺全文的列给我；核心论文和精读结论都做成 HTML。",
+      "expected_output": "Should route to the priority full-text gate: rank 3-8 papers, automatically try lawful OA-first retrieval, deep-read every downloaded full text, create a prominent manual-action list for inaccessible papers, offer the broader core-set batch-download choice without starting it automatically, and require core_papers.html plus priority_papers_deep_read.html in the final HTML collection.",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "annotation": "Codex template updated 2026-07-19",
+  "codex_route": "available",
+  "grok_skill_available": false,
+  "grok_cli_available": false,
+  "grok_discovery_ok": false,
+  "grok_model": null,
+  "selected_mode": "codex_only",
+  "fallback_reason": "not_checked_yet",
+  "started_at": null,
+  "cutoff_date": null,
+  "codex_candidate_path": "codex_candidate_literature_pool.csv",
+  "codex_core_path": "codex_core_papers.md",
+  "grok_run_directory": null,
+  "merged_candidate_path": "candidate_literature_pool.csv",
+  "merged_core_path": "MERGED_CORE_PAPERS.md"
+}
+

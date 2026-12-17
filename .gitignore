@@ -1,0 +1,36 @@
+# Private research material and outputs
+/grant-workspace/
+/runs/
+/work/
+/private/
+/downloads/
+/output/
+/examples/domain/
+*.pdf
+*.docx
+*.pptx
+*.sqlite*
+*.db
+*.log
+*.zip
+
+# Local settings and credentials
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+credentials*.json
+secrets*.json
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

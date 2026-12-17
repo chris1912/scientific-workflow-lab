@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scientific Workflow Lab · 使用手册</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7f1;color:#1a3436;font:16px/1.8 system-ui,"Microsoft YaHei",sans-serif}main,header,footer{max-width:1020px;margin:auto;padding:24px clamp(18px,5vw,60px)}header{padding-top:56px}h1{font:600 clamp(34px,6vw,62px)/1.12 Georgia,serif;margin:16px 0}h2{font-size:23px;margin:0 0 12px}h3{font-size:17px}a{color:#095f63;text-underline-offset:4px}nav{display:flex;flex-wrap:wrap;gap:9px 22px}section{border-top:1px solid #b9cbc6;padding:28px 0}blockquote{margin:18px 0;padding:16px 20px;background:#e4efea;border-left:4px solid #217467}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#17383a;color:#faf8eb;padding:18px;border-radius:6px}code{overflow-wrap:anywhere}li{margin-bottom:9px}small{color:#476761}footer{border-top:1px solid #b9cbc6;padding-bottom:50px}@media print{section,blockquote{break-inside:avoid}pre{color:inherit;background:white}}
+</style>
+</head>
+<body>
+<header>
+<small>科研工作流　/　操作手册</small>
+<h1>Scientific Workflow Lab</h1>
+<p>从手头的材料出发。选一个任务，把引用框中的提示词连同材料交给能读取本目录的助手。</p>
+<nav><a href="#start">第一次使用</a><a href="#search">找论文</a><a href="#evidence">核对证据</a><a href="#domain">构建领域 Skill</a><a href="#grant">基金与实验</a><a href="#review">写作与审稿</a><a href="#delivery">交付与更新</a></nav>
+</header>
+<main>
+<section id="start"><h2>第一次使用</h2>
+<p>将解压后的目录命名为 <code>scientific-workflow-lab</code>，在助手里指定 <a href="SKILL.md">SKILL.md</a>。第一次可用随附的合成书目了解去重规则。三行输入中有两行引用同一 DOI。</p>
+<blockquote>请用 scientific-workflow-lab 读取 examples/sample.csv，预览去重，说明同名论文为什么可能分别保留。只使用示例文件。</blockquote>
+<pre>python scripts/research_records.py probe
+python scripts/domain_builder.py examples import --inputs sample.csv --output domain/records.json --dry-run</pre>
+<p>在解压后的根目录执行。预览不会创建正式快照。环境要求与下载输入见<a href="references/integrations.md">工具说明</a>。</p></section>
+<section id="search"><h2>找论文和公开全文</h2>
+<blockquote>围绕 [研究问题] 检索 [年份范围] 的文献。分别从技术机制和实际任务找最近似工作，追查关键反例，给出题名、DOI、版本和纳入理由。</blockquote>
+<p>已有清单时可直接校对标识和题名。全文工具支持 OSTI、OpenReview 公开投稿和已映射的 PLOS 期刊，其他来源由可用检索工具处理。</p>
+<blockquote>逐篇核对附件中的 DOI 和题名，保存更正依据。只尝试获取这份清单里的公开全文。区分有效 PDF、其他格式全文、仅有摘要和需人工访问的条目。</blockquote></section>
+<section id="evidence"><h2>核对论文中能支持的结论</h2>
+<blockquote>回查论文对 [主张] 的直接支持。保留页码、表号、比较对象、样本量和不确定性。检查是否混用了平均误差与均方根误差。</blockquote>
+<p>每条论断都能回查到文献版本和原文位置。扫描页、图表或公式未读清时保留缺口。下载、解析、精读和证据审核分别记录。</p></section>
+<section id="domain"><h2>把一批论文做成专业 Skill</h2>
+<blockquote>从 [论文目录或 Zotero 导出] 构建 [领域] 的科研 Skill。先试读 3–5 篇，确定该领域必须保留的实验字段，再分批建卡。将冲突证据、适用条件和样本盲区写进手册。</blockquote>
+<ol><li>导入书目和已获准处理的文本，按核心、前沿、基础与辅助资料分层。</li><li>记录实际阅读深度，从 L0 书目、L1 摘要、L2 结构化阅读、L3 深读到 L4 实际复现。</li><li>从原页核对数字、单位和引文，单独审查证据是否真的支持论断。</li><li>审计后导出知识快照或独立 Skill，检查事实问答、未知问题、实验计划与审稿任务。</li></ol>
+<p><a href="references/domain-builder.md">构建流程</a> · <a href="references/domain-contracts.md">字段与命令</a> · <a href="references/domain-qa.md">十类验收场景</a></p></section>
+<section id="grant"><h2>基金申请与实验设计</h2>
+<blockquote>从指南提取研究方向和硬性条件，比较三个选题。对每个选题给出最接近的工作、可证伪假设、必要对照和最小验证方案。</blockquote>
+<p>完整申请书流程要求至少 5 个指南信号、3 个方向、方向明确时 50 篇或方向未明时 80 篇候选，通常至少 20 篇核心、3–8 篇优先论文和 60 条证据。缺口与例外按<a href="references/grant/workflow.md">深研流程</a>记录。单篇审阅可直接开始。</p></section>
+<section id="review"><h2>写作与审稿回复</h2>
+<blockquote>请对照稿件和审稿意见，按原顺序列出已解决、部分解决和仍缺证据的事项。给出正文替换句和英文回复，注明对应图表与章节，保留真实实验范围。</blockquote>
+<p>写作时核对数字、统计口径和结论强度。模拟评审可用于修订，外部同行评审状态需单独确认。</p></section>
+<section id="delivery"><h2>交付与增量更新</h2>
+<p>完整研究结论通过 <code>IMPORTANT_CONCLUSIONS_START_HERE.html</code> 和 3–8 个主题页交付。Markdown、表格与证据记录用于复核。原文和研究输出保存在私有目录，分享前检查路径、授权和研究对象信息。</p>
+<blockquote>把新书目与上次审计快照比较，列出新增、更正和撤稿，以及受影响的手册章节。复核后另存新版本，保留旧版可回查。</blockquote></section>
+</main>
+<footer><a href="README.md">项目介绍</a> · <a href="THIRD_PARTY_NOTICES.md">第三方来源与许可</a></footer>
+</body></html>

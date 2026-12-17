@@ -1,0 +1,4 @@
+record_id,title,authors,year,venue,doi
+DEMO-01,Illustrative sensor comparison,Example Team,2025,Synthetic Proceedings,10.5555/swl-demo-a
+DEMO-02,Illustrative sensor comparison,Example Team,2025,Synthetic Proceedings,https://doi.org/10.5555/SWL-DEMO-A
+DEMO-03,Illustrative sensor comparison,Example Team,2025,Synthetic Proceedings,10.5555/swl-demo-b

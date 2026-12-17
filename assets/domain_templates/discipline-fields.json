@@ -1,0 +1,57 @@
+{
+  "ai-ml": [
+    "task",
+    "data_split",
+    "baseline",
+    "training_setup",
+    "metrics",
+    "compute"
+  ],
+  "systems-software": [
+    "architecture",
+    "workload",
+    "baseline",
+    "hardware",
+    "latency",
+    "artifact"
+  ],
+  "physics-math": [
+    "model",
+    "equations",
+    "boundary_conditions",
+    "assumptions",
+    "proof_or_validation"
+  ],
+  "electromechanical-control": [
+    "model",
+    "coordinate_frame",
+    "boundary_conditions",
+    "hardware",
+    "calibration",
+    "identifiability"
+  ],
+  "robotics-sensing": [
+    "coordinate_frame",
+    "sensor",
+    "ground_truth",
+    "calibration",
+    "latency",
+    "generalization"
+  ],
+  "biomedical-devices": [
+    "population",
+    "reference_standard",
+    "protocol",
+    "endpoint",
+    "uncertainty",
+    "ethics_status"
+  ],
+  "experimental-science": [
+    "hypothesis",
+    "sample",
+    "control",
+    "protocol",
+    "measurement",
+    "statistics"
+  ]
+}

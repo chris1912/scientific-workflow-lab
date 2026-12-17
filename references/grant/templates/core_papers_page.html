@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{PAGE_TITLE}}</title>
+  <style>
+    :root { --ink:#17324a; --muted:#607286; --line:#d8e1e8; --head:#e8f1f5; --paper:#f5f8fa; --panel:#fff; --teal:#087f76; --orange:#c95f28; --red:#b73838; --green:#247a52; }
+    * { box-sizing: border-box; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:"Microsoft YaHei","Noto Sans SC",system-ui,sans-serif; line-height:1.75; }
+    a { color:var(--teal); }
+    .shell { max-width:1500px; margin:0 auto; padding:28px; }
+    .hero,.panel { border:1px solid var(--line); border-radius:20px; background:var(--panel); box-shadow:0 14px 36px rgba(20,50,70,.08); }
+    .hero { padding:30px; background:linear-gradient(135deg,#123b56,#087f76); color:#fff; }
+    .hero h1 { margin:0 0 8px; font-size:clamp(30px,4vw,52px); }
+    .hero p { margin:0; color:rgba(255,255,255,.82); }
+    .metrics { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-top:22px; }
+    .metric { padding:14px; border:1px solid rgba(255,255,255,.2); border-radius:13px; background:rgba(255,255,255,.1); }
+    .metric strong { display:block; font-size:27px; }
+    .metric span { color:rgba(255,255,255,.75); font-size:12px; }
+    .panel { margin-top:18px; padding:22px; }
+    .warning { border-left:6px solid var(--orange); background:#fff7ef; }
+    .actions { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .action { padding:16px; border:1px solid var(--line); border-radius:14px; background:#fbfdfe; }
+    button { padding:9px 13px; border:0; border-radius:10px; color:#fff; background:var(--teal); cursor:pointer; font-weight:700; }
+    .toolbar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:18px 0 12px; }
+    input,select { min-height:42px; padding:8px 11px; border:1px solid var(--line); border-radius:10px; background:#fff; }
+    input { flex:1; min-width:260px; }
+    .table-wrap { overflow:auto; border:1px solid var(--line); border-radius:16px; }
+    table { width:100%; min-width:1250px; border-collapse:separate; border-spacing:0; background:#fff; }
+    th,td { padding:15px 16px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    th:last-child,td:last-child { border-right:0; }
+    tbody tr:last-child td { border-bottom:0; }
+    th { position:sticky; top:0; z-index:2; background:var(--head); font-size:15px; }
+    tbody tr:nth-child(even) { background:#fbfdfe; }
+    .paper { min-width:340px; font-size:15px; }
+    .badge { display:inline-block; margin:2px 4px 2px 0; padding:3px 8px; border-radius:999px; font-size:11px; font-weight:800; background:#e7eff4; color:#34536b; }
+    .full { background:#e5f4eb; color:var(--green); }
+    .manual { background:#fdeaea; color:var(--red); }
+    .abstract { background:#fff1df; color:#9b561f; }
+    .metadata { background:#eef0f2; color:#5e6871; }
+    .footer { margin:22px 0; color:var(--muted); text-align:center; font-size:13px; }
+    @media(max-width:900px){ .shell{padding:12px}.hero{padding:22px}.metrics{grid-template-columns:1fr 1fr}.actions{grid-template-columns:1fr} }
+    @media print { body{background:#fff}.shell{max-width:none;padding:0}.hero,.panel{box-shadow:none}.toolbar,button{display:none}th{position:static} }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <h1>{{PAGE_TITLE}}</h1>
+      <p>{{RUN_CONTEXT}} · 更新于 {{UPDATED_AT}}</p>
+      <div class="metrics">
+        <div class="metric"><strong>{{CORE_COUNT}}</strong><span>合并核心论文</span></div>
+        <div class="metric"><strong>{{OA_COUNT}}</strong><span>公开全文可得</span></div>
+        <div class="metric"><strong>{{LOCAL_COUNT}}</strong><span>已下载到本地</span></div>
+        <div class="metric"><strong>{{READ_COUNT}}</strong><span>已完成全文深读</span></div>
+        <div class="metric"><strong>{{MANUAL_COUNT}}</strong><span>需手动补全文</span></div>
+      </div>
+    </section>
+
+    <section class="panel warning">
+      <h2>证据边界与人工补全文</h2>
+      <p>以下列表严格区分全文、官方摘要和元数据证据；未取得全文的论文不能支撑精细方法、性能或绝对新颖性结论。</p>
+      <p><a href="../FULLTEXT_MANUAL_ACTION_REQUIRED.md">查看需要手动下载并上传给 Codex 的优先论文</a></p>
+    </section>
+
+    <section class="panel actions">
+      <div class="action"><h2>让 Codex 批量下载其余核心 OA 全文</h2><p>{{BATCH_DOWNLOAD_PROMPT}}</p><button data-copy="batch">复制批量下载指令</button></div>
+      <div class="action"><h2>用户手动下载</h2><p>{{MANUAL_DOWNLOAD_PROMPT}}</p><button data-copy="manual">复制手动补全文指令</button></div>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <input id="query" type="search" placeholder="按题名、作者、DOI、约束或主题筛选" />
+        <select id="evidence"><option value="">全部证据等级</option><option>full_text_read</option><option>open_full_text</option><option>official_abstract</option><option>official_metadata</option><option>manual_access_required</option></select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>论文</th><th>公开并核验的信息</th><th>对本课题的直接约束</th><th>当前证据等级</th><th>全文与下载操作</th></tr></thead>
+          <tbody id="rows">
+            {{CORE_ROWS}}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="footer"><a href="../IMPORTANT_CONCLUSIONS_START_HERE.html">重要结论入口</a> · <a href="../MERGED_CORE_PAPERS.md">Markdown 权威来源</a> · <a href="../../../../SCIENTIFIC_WORKFLOW_START_HERE.html">科研工作流教学手册</a></div>
+  </main>
+  <script>
+    const prompts={batch:{{BATCH_DOWNLOAD_PROMPT_JSON}},manual:{{MANUAL_DOWNLOAD_PROMPT_JSON}}};
+    const query=document.getElementById('query');
+    const evidence=document.getElementById('evidence');
+    function filterRows(){
+      const q=query.value.trim().toLowerCase(), e=evidence.value;
+      document.querySelectorAll('#rows tr').forEach(row=>{
+        const matchText=!q||row.textContent.toLowerCase().includes(q);
+        const matchEvidence=!e||(row.dataset.evidence||'').includes(e);
+        row.hidden=!(matchText&&matchEvidence);
+      });
+    }
+    query.addEventListener('input',filterRows); evidence.addEventListener('change',filterRows);
+    document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener('click',async()=>{
+      const text=prompts[button.dataset.copy]||'';
+      try{await navigator.clipboard.writeText(text);}catch(_){const area=document.createElement('textarea');area.value=text;document.body.appendChild(area);area.select();document.execCommand('copy');area.remove();}
+      button.textContent='已复制'; setTimeout(()=>button.textContent='复制指令',1200);
+    }));
+  </script>
+</body>
+</html>

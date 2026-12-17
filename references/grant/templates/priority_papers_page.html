@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{PAGE_TITLE}}</title>
+  <style>
+    :root { --ink:#122238; --muted:#52657a; --line:#d5e0e7; --head:#eaf3f6; --ok:#14715a; --warn:#9a5c00; --need:#a92d36; --paper:#fff; --bg:#f5f8fa; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--bg); font:16px/1.65 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif; }
+    main { width:min(1320px,calc(100% - 32px)); margin:28px auto 60px; }
+    header,.notice,.paper { background:var(--paper); border:1px solid var(--line); border-radius:18px; }
+    header { padding:28px; }
+    h1 { margin:0 0 8px; font-size:clamp(26px,4vw,42px); }
+    h2 { margin:0; font-size:20px; }
+    p { margin:8px 0 0; }
+    .muted { color:var(--muted); }
+    .metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:18px 0; }
+    .metric { padding:16px; background:#fff; border:1px solid var(--line); border-radius:14px; }
+    .metric b { display:block; font-size:28px; }
+    .notice { padding:16px 18px; border-left:5px solid var(--need); }
+    .list { display:grid; gap:16px; margin-top:18px; }
+    .paper { padding:22px; }
+    .top { display:flex; gap:12px; justify-content:space-between; align-items:flex-start; }
+    .badge { display:inline-block; padding:3px 9px; margin:0 5px 5px 0; border-radius:999px; background:var(--head); font-size:13px; font-weight:700; }
+    .ok { color:var(--ok); }.warn { color:var(--warn); }.need { color:var(--need); }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:14px; }
+    .box { padding:14px; background:#f8fbfc; border:1px solid var(--line); border-radius:12px; }
+    a { color:#075e73; }
+    nav { margin-top:18px; }
+    @media (max-width:760px) { .metrics,.grid { grid-template-columns:1fr; }.top { display:block; } }
+    @media print { body { background:#fff; } main { width:100%; margin:0; } header,.notice,.paper { break-inside:avoid; box-shadow:none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>{{PAGE_TITLE}}</h1>
+      <p class="muted">最相关论文的全文获取、完整阅读与创新性判断。摘要不是全文证据。</p>
+      <nav><a href="../IMPORTANT_CONCLUSIONS_START_HERE.html">返回结论入口</a> · <a href="core_papers.html">查看合并核心文献</a> · <a href="{{AUTHORITATIVE_SOURCE}}">权威源文件</a></nav>
+    </header>
+    <section class="metrics" aria-label="全文处理统计">
+      <div class="metric"><span>优先论文</span><b>{{PRIORITY_COUNT}}</b></div>
+      <div class="metric"><span>已下载全文</span><b>{{DOWNLOADED_COUNT}}</b></div>
+      <div class="metric"><span>已完成精读</span><b>{{DEEP_READ_COUNT}}</b></div>
+      <div class="metric"><span>需人工提供</span><b>{{MANUAL_COUNT}}</b></div>
+    </section>
+    <section class="notice">
+      <strong>人工操作提醒：</strong>{{MANUAL_ACTION_SUMMARY}}
+      <p><a href="{{MANUAL_ACTION_FILE}}">打开完整的待人工下载清单</a></p>
+    </section>
+    <section class="list" aria-label="优先论文精读列表">
+      {{PRIORITY_PAPER_CARDS}}
+    </section>
+  </main>
+</body>
+</html>
